@@ -1,0 +1,7 @@
+.cache/
+dist/
+*.pkg.tar.zst
+*.pkg.tar.xz
+packages/*/src/
+packages/*/pkg/
+

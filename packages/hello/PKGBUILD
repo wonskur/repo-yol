@@ -1,0 +1,17 @@
+pkgname=hello
+pkgver=1.0.0
+pkgrel=1
+arch=('x86_64')
+license=('MIT')
+depends=('glibc')
+options=('!debug')
+source=('main.c')
+sha256sums=('SKIP')
+
+build() {
+    gcc -O2 -Wall -o hello "$srcdir/main.c"
+}
+
+package() {
+    install -Dm755 hello "$pkgdir/usr/bin/hello"
+}
