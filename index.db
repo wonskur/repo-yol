@@ -1,1 +1,4 @@
-hello|1.0.0-1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/hello-1.0.0-1-x86_64.pkg.tar.zst|b06b8393d68a59a8fed1c3bac6358497d5e41bc6252e3c74a65f3a5f3b3a249a|4518|glibc
+fd|10.2.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fd-10.2.0-x86_64.tar.zst|bfd0bdd5afcd2defc7b89487c8edae11828df4a13971386742e81c35b3d76fa4|1612230|
+fzf|0.57.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fzf-0.57.0-x86_64.tar.zst|eab595d897ed7c4ade1605ba29c52e5c58dffe379e29d16191a5355f8d45e933|1538202|
+jq|1.7.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/jq-1.7.1-x86_64.tar.zst|25b2203b91010955158c431e48bb32416464ea0f9d4ea0d045e3d73b2e56fa94|929189|
+ripgrep|14.1.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/ripgrep-14.1.1-x86_64.tar.zst|53c50012c3701a9dd13543bc6c7029f8740c90079584ce90f6ce4602d5765dc3|2368978|

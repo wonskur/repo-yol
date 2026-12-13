@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import argparse
 import hashlib
-import subprocess
 from pathlib import Path
 
 BASE_URL = "https://github.com/wonskur/repo-yol/releases/download/packages"
@@ -15,48 +14,45 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def pkginfo(archive: Path) -> tuple[str, str, str, list[str]]:
-    out = subprocess.check_output(
-        ["tar", "--use-compress-program=zstd", "-xOf", str(archive), ".PKGINFO"],
-        text=True,
-    )
-    name = ver = arch = ""
-    deps = []
-    for line in out.splitlines():
-        if "=" not in line or line.startswith("#"):
+def parse_conf(path: Path) -> dict[str, str]:
+    data = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
             continue
-        k, v = (p.strip() for p in line.split("=", 1))
-        if k == "pkgname":
-            name = v
-        elif k == "pkgver":
-            ver = v
-        elif k == "arch":
-            arch = v
-        elif k == "depend":
-            deps.append(v)
-    return name, ver, arch, deps
+        k, v = line.split("=", 1)
+        data[k.strip()] = v.strip().strip("'\"")
+    return data
 
 
 def main():
     root = Path(__file__).resolve().parent.parent
     p = argparse.ArgumentParser()
     p.add_argument("--dist", type=Path, default=root / "dist")
+    p.add_argument("--packages", type=Path, default=root / "packages")
     p.add_argument("--out", type=Path, default=root / "index.db")
     p.add_argument("--base-url", default=BASE_URL)
     args = p.parse_args()
 
-    archives = sorted(args.dist.glob("*.pkg.tar.zst"))
-    if not archives:
-        raise SystemExit(f"no .pkg.tar.zst in {args.dist}")
-
     base = args.base_url.rstrip("/")
     rows = []
-    for arc in archives:
-        name, ver, arch, deps = pkginfo(arc)
+
+    for conf_path in sorted(args.packages.glob("*/pkg.conf")):
+        cfg = parse_conf(conf_path)
+        name = cfg["name"]
+        ver = cfg["version"]
+        arch = cfg["arch"]
+        deps = cfg.get("depends", "")
+        arc = args.dist / f"{name}-{ver}-{arch}.tar.zst"
+        if not arc.is_file():
+            raise SystemExit(f"missing archive: {arc}")
         rows.append((
             name,
-            f"{name}|{ver}|{arch}|{base}/{arc.name}|{sha256(arc)}|{arc.stat().st_size}|{','.join(deps)}",
+            f"{name}|{ver}|{arch}|{base}/{arc.name}|{sha256(arc)}|{arc.stat().st_size}|{deps}",
         ))
+
+    if not rows:
+        raise SystemExit("no packages found")
 
     rows.sort(key=lambda r: r[0])
     args.out.write_text("\n".join(line for _, line in rows) + "\n", encoding="utf-8")
