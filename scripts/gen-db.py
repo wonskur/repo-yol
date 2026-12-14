@@ -32,6 +32,7 @@ def main():
     p.add_argument("--packages", type=Path, default=root / "packages")
     p.add_argument("--out", type=Path, default=root / "index.db")
     p.add_argument("--base-url", default=BASE_URL)
+    p.add_argument("--skip-missing", action="store_true")
     args = p.parse_args()
 
     base = args.base_url.rstrip("/")
@@ -45,6 +46,8 @@ def main():
         deps = cfg.get("depends", "")
         arc = args.dist / f"{name}-{ver}-{arch}.tar.zst"
         if not arc.is_file():
+            if args.skip_missing:
+                continue
             raise SystemExit(f"missing archive: {arc}")
         rows.append((
             name,
