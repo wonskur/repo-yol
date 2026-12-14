@@ -29,6 +29,9 @@ build() {
             *.tar.gz|*.tgz|*.tar.xz|*.tar.bz2|*.tar.zst)
                 tar -xf "$src/$fname" -C "$src"
                 ;;
+            *.zip)
+                unzip -q "$src/$fname" -d "$src"
+                ;;
         esac
     fi
 
