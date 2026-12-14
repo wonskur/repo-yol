@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$SRC/curl-8.11.1"
+cd "$SRC/curl-8.24.0"
 ./configure \
     --prefix=/usr \
     --with-openssl \
