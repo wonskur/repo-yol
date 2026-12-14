@@ -1,4 +1,7 @@
-fd|10.2.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fd-10.2.0-x86_64.tar.zst|bcb65320e35599545b7deb0c41f6c557ab8cf55facce3f12e59ee51878956121|1612230|
-fzf|0.57.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fzf-0.57.0-x86_64.tar.zst|bbb7600928950caf7818102638cc2128b6cbe04ac599cb59c4e7b98ba39633f5|1538202|
-jq|1.7.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/jq-1.7.1-x86_64.tar.zst|1817d19e467f00de19ca72f268e2c4548517d15bdbf856631019f3135b442ba4|929190|
-ripgrep|14.1.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/ripgrep-14.1.1-x86_64.tar.zst|e3ada893211e185841ed36ffe60c28c4f60f5c82702018e3f19b6a346efed452|2368982|
+bat|0.27.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/bat-0.27.0-x86_64.tar.zst|7c0ed93451b9133e74ebda62e077f998c1c481d60e1bc03cb73ad90efa4b69da|3870501|
+fd|10.2.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fd-10.2.0-x86_64.tar.zst|bfd0bdd5afcd2defc7b89487c8edae11828df4a13971386742e81c35b3d76fa4|1612230|
+fzf|0.57.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fzf-0.57.0-x86_64.tar.zst|eab595d897ed7c4ade1605ba29c52e5c58dffe379e29d16191a5355f8d45e933|1538202|
+jq|1.7.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/jq-1.7.1-x86_64.tar.zst|25b2203b91010955158c431e48bb32416464ea0f9d4ea0d045e3d73b2e56fa94|929189|
+python|3.13.18|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/python-3.13.18-x86_64.tar.zst|c625a3135ee4fed048f5e25a95a45d09b004a670c3c6715bbc79443bf19f1667|30182413|
+ripgrep|14.1.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/ripgrep-14.1.1-x86_64.tar.zst|53c50012c3701a9dd13543bc6c7029f8740c90079584ce90f6ce4602d5765dc3|2368978|
+wtf|0.1.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/wtf-0.1.0-x86_64.tar.zst|22a239fb5a38096df822d28a9f07aca08c25d494c1b29dee5ccb8542accaf5da|1477619|
