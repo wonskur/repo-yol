@@ -37,16 +37,21 @@ jobs:
         run: ./scripts/build-pkg.sh --all
 
       - name: Update index.db
-        run: python3 ./scripts/gen-db.py --base-url "https://github.com/${{ github.repository }}/releases/download/packages"
+        if: always()
+        run: python3 ./scripts/gen-db.py --skip-missing --base-url "https://github.com/${{ github.repository }}/releases/download/packages"
 
       - name: Upload release assets
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view packages >/dev/null 2>&1 || gh release create packages --title "packages" --notes ""
-          gh release upload packages dist/*.tar.zst --clobber
+          if compgen -G "dist/*.tar.zst" > /dev/null; then
+            gh release view packages >/dev/null 2>&1 || gh release create packages --title "packages" --notes ""
+            gh release upload packages dist/*.tar.zst --clobber
+          fi
 
       - name: Push index.db
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

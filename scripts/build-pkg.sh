@@ -15,9 +15,10 @@ build() {
 
     local out="$root/dist/${name}-${version}-${arch}.tar.zst"
     if [ -f "$out" ] && [ "${FORCE:-0}" != "1" ]; then
-        echo "skip $name (already built)"
+        echo "==> skip $name ($version) - already built"
         return 0
     fi
+    echo "==> building $name ($version)"
 
     local work="$root/work/$name"
     local src="$work/src"
