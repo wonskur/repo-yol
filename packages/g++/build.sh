@@ -11,6 +11,7 @@ cd build
     --enable-languages=c,c++ \
     --disable-multilib \
     --disable-bootstrap \
+    --disable-libsanitizer \
     --disable-nls
 make -j"$JOBS"
 make DESTDIR="$PKG" install-strip
