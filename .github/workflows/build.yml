@@ -17,9 +17,21 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Install tools
         run: sudo apt-get update && sudo apt-get install -y zstd curl unzip golang-go build-essential bzip2 xz-utils libssl-dev zlib1g-dev libexpat1-dev libevent-dev libncurses-dev
+
+      - name: Download existing release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          gh release download packages -p '*.tar.zst' -D dist || true
+          for dir in $(git diff --name-only HEAD~1 HEAD -- packages/ 2>/dev/null | cut -d/ -f2 | sort -u); do
+            rm -f dist/"${dir}"-*.tar.zst
+          done
 
       - name: Build packages
         run: ./scripts/build-pkg.sh --all

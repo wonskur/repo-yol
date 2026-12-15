@@ -13,6 +13,12 @@ build() {
     # shellcheck disable=SC1090
     source "$dir/pkg.conf"
 
+    local out="$root/dist/${name}-${version}-${arch}.tar.zst"
+    if [ -f "$out" ] && [ "${FORCE:-0}" != "1" ]; then
+        echo "skip $name (already built)"
+        return 0
+    fi
+
     local work="$root/work/$name"
     local src="$work/src"
     local pkg="$work/pkg"
@@ -38,7 +44,6 @@ build() {
     export SRC="$src" PKG="$pkg" JOBS="$(nproc)"
     (cd "$dir" && bash "$dir/build.sh")
 
-    local out="$root/dist/${name}-${version}-${arch}.tar.zst"
     tar --zstd -cf "$out" -C "$pkg" .
     rm -rf "$work"
 }
