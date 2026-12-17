@@ -5,5 +5,15 @@ curl|8.24.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/package
 fd|10.2.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fd-10.2.0-x86_64.tar.zst|bcb65320e35599545b7deb0c41f6c557ab8cf55facce3f12e59ee51878956121|1612230|
 fzf|0.57.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/fzf-0.57.0-x86_64.tar.zst|bbb7600928950caf7818102638cc2128b6cbe04ac599cb59c4e7b98ba39633f5|1538202|
 g++|14.2.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/g++-14.2.0-x86_64.tar.zst|d0dd24b1710ff3d8cee67d78563655a15749e47418dd951e2ed7dee346324c95|81231041|glibc,binutils
+git|2.47.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/git-2.47.1-x86_64.tar.zst|043688e7567db572c5d0f7179cd0e3af97d0129e48bfd2e3b453ac4d711a4167|14026430|curl,zlib,openssl,expat
+htop|3.3.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/htop-3.3.0-x86_64.tar.zst|6eb16c8afead431bbef89c7292aa2b98a42e8cfda6b35575ed35c24514dce15a|646540|ncurses,glibc
 jq|1.7.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/jq-1.7.1-x86_64.tar.zst|1817d19e467f00de19ca72f268e2c4548517d15bdbf856631019f3135b442ba4|929190|
+less|668|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/less-668-x86_64.tar.zst|b8b75e7fde349cc7c340a4e71071a18513eb38d423399c1a76f07ed2a500ab47|455124|ncurses,glibc
+make|4.4.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/make-4.4.1-x86_64.tar.zst|189ffaadd4f96dd03c0b45b29cf6b4d2f904e77dd8b7ae7b4465c750d7ef5bc0|905592|glibc
+neovim|0.13.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/neovim-0.13.0-x86_64.tar.zst|4fded30fcab5eb11dbb437a9ff03dfa5e72371f0e4a4cdff2d24046c8f2c88f5|11937828|glibc
+ninja|1.12.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/ninja-1.12.1-x86_64.tar.zst|a349a19e351d6392187df4f85f889cb60098e243817c373c5df3686a81826fc3|130992|glibc
+pkgconf|2.3.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/pkgconf-2.3.0-x86_64.tar.zst|5342eac0063e61ab776809b275e201b2d0bcf61f78dd3f84cc3ceee10b93e8a9|199151|glibc
+python|3.13.18|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/python-3.13.18-x86_64.tar.zst|c08b16f8dc35cd00b4cebdd617ac2f02bc9c11ed608628550ee3d0ba90172d2d|30233263|
 ripgrep|14.1.1|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/ripgrep-14.1.1-x86_64.tar.zst|e3ada893211e185841ed36ffe60c28c4f60f5c82702018e3f19b6a346efed452|2368982|
+tmux|3.5a|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/tmux-3.5a-x86_64.tar.zst|b75f778a4316e424884ac0aaf8350ad1c4654f7f22e6108e22501b983f90125d|561046|libevent,ncurses,glibc
+wtf|0.1.0|x86_64|https://github.com/wonskur/repo-yol/releases/download/packages/wtf-0.1.0-x86_64.tar.zst|8ee9e706673688788da5043f26530e220d2423e2586bf5f2aeb7fc75f393d953|1382227|
