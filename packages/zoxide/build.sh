@@ -2,5 +2,4 @@
 set -euo pipefail
 
 install -Dm755 "$SRC/zoxide" "$PKG/usr/bin/zoxide"
-mkdir -p "$PKG/usr/share/man"
-cp -a "$SRC/man/"* "$PKG/usr/share/man/"
+install -Dm644 "$SRC/man/man1/zoxide.1" "$PKG/usr/share/man/man1/zoxide.1"
